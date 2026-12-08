@@ -12,7 +12,8 @@ def blog_view(request, **kwargs):
         posts = posts.filter(category__name=kwargs['cat_name'])
     if kwargs.get('author_username') != None:
         posts = posts.filter(author__username=kwargs['author_username'])
-    
+    if kwargs.get('tag_name') != None:
+        posts = posts.filter(tags__name__in=[kwargs['tag_name']])
     posts = Paginator(posts, 3)
     page_number = request.GET.get('page')
     try:
@@ -32,8 +33,6 @@ def blog_single(request, pid):
     context = {'post': post}
     return render(request, 'blog/blog-single.html', context)
 
-def test(request):
-    return render(request, 'test.html')
 
 def blog_search(request):
     posts = Post.objects.filter(status=1)
@@ -42,3 +41,4 @@ def blog_search(request):
             posts = posts.filter(content__contains=request.GET.get('s'))
     context = {'posts' : posts}
     return render(request, 'blog/blog-home.html', context)
+ 

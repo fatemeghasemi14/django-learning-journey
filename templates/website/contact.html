@@ -49,9 +49,7 @@
                         <span class="lnr lnr-envelope"></span>
                     </div>
                     <div class="contact-details">
-                        <h5><a href="/cdn-cgi/l/email-protection" class="__cf_email__"
-                                data-cfemail="becdcbceced1cccafeddd1d2d1ccd2d7dc90ddd1d3">[email&#160;protected]</a>
-                        </h5>
+                        <h5>[email&#160;protected]</h5>
                         <p>Send us your query anytime!</p>
                     </div>
                 </div>
@@ -77,6 +75,12 @@
                                 onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Messege'"
                                 required></textarea>
                         </div>
+
+                        <!-- CAPTCHA -->
+                        <div class="col-lg-12 form-group">
+                            {{ form.captcha }}
+                        </div>
+
                         <div class="col-lg-12">
                             <div class="alert-msg" style="text-align: left;"></div>
                             <button type="submit" class="genric-btn primary" style="float: right;">Send Message</button>
@@ -84,6 +88,7 @@
                     </div>
                 </form>
             </div>
+
             {% if messages %}
             {% for message in messages %}
             <div class="alert {% if message.tags %} alert-{{ message.tags }}{% endif %}">{{ message|safe }}</div>

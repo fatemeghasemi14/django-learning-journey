@@ -48,7 +48,8 @@ INSTALLED_APPS = [
     'debug_toolbar',
     'taggit',
     'website.apps.WebsiteConfig',
-    'blog'
+    'blog',
+    'accounts'
 ]
 
 # sites framework
